@@ -1,0 +1,20 @@
+{
+    "name": "del001/magento2-self-hosted-captcha",
+    "description": "Self-hosted CAPTCHA replacement for Magento 2 native CAPTCHA using ALTCHA.",
+    "type": "magento2-module",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "magento/framework": "*",
+        "magento/module-captcha": "*",
+        "altcha-org/altcha": "^2.1"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Del001\\SelfHostedCaptcha\\": ""
+        }
+    }
+}

@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!--
+        Ensure the native wrapper uses the admin CAPTCHA configuration.
+    -->
+    <type name="Magento\Captcha\Block\Captcha">
+        <arguments>
+            <argument
+                name="captchaData"
+                xsi:type="object"
+            >Magento\Captcha\Helper\Adminhtml\Data</argument>
+        </arguments>
+    </type>
+
+    <!--
+        Our CAPTCHA model must use the backend authentication session
+        and the admin CAPTCHA configuration.
+    -->
+    <type name="Del001\SelfHostedCaptcha\Model\AltchaModel">
+        <arguments>
+            <argument
+                name="session"
+                xsi:type="object"
+            >Magento\Backend\Model\Auth\Session</argument>
+
+            <argument
+                name="captchaData"
+                xsi:type="object"
+            >Magento\Captcha\Helper\Adminhtml\Data</argument>
+        </arguments>
+    </type>
+
+    <!--
+        Our rendered CAPTCHA block must also read the admin configuration.
+    -->
+    <type name="Del001\SelfHostedCaptcha\Block\Captcha">
+        <arguments>
+            <argument
+                name="captchaData"
+                xsi:type="object"
+            >Magento\Captcha\Helper\Adminhtml\Data</argument>
+        </arguments>
+    </type>
+
+    <!--
+        Admin login validation.
+    -->
+    <type name="Magento\Captcha\Observer\CheckUserLoginBackendObserver">
+        <arguments>
+            <argument
+                name="helper"
+                xsi:type="object"
+            >Magento\Captcha\Helper\Adminhtml\Data</argument>
+        </arguments>
+    </type>
+
+    <!--
+        Admin forgot-password validation.
+    -->
+    <type name="Magento\Captcha\Observer\CheckUserForgotPasswordBackendObserver">
+        <arguments>
+            <argument
+                name="helper"
+                xsi:type="object"
+            >Magento\Captcha\Helper\Adminhtml\Data</argument>
+        </arguments>
+    </type>
+
+</config>

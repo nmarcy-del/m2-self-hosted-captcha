@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="standard">
+        <route
+            id="del001_self_hosted_captcha"
+            frontName="del001_captcha"
+        >
+            <module name="Del001_SelfHostedCaptcha"/>
+        </route>
+    </router>
+</config>

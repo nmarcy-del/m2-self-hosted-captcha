@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Del001_SelfHostedCaptcha extension.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="del001" translate="label" sortOrder="0">
+            <label>Del001</label>
+        </tab>
+
+        <section id="self_hosted_captcha"
+                 translate="label"
+                 type="text"
+                 sortOrder="20"
+                 showInDefault="1"
+                 showInWebsite="0"
+                 showInStore="0">
+            <label>Self Hosted Captcha</label>
+            <tab>del001</tab>
+            <resource>Del001_SelfHostedCaptcha::configuration</resource>
+
+            <group id="general"
+                   translate="label"
+                   type="text"
+                   sortOrder="10"
+                   showInDefault="1"
+                   showInWebsite="0"
+                   showInStore="0">
+                <label>General</label>
+
+                <field id="bypass_insecure_context"
+                       translate="label comment"
+                       type="select"
+                       sortOrder="10"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Bypass captcha on insecure context</label>
+                    <comment>
+                        Disable ALTCHA validation when the application is accessed without HTTPS. Intended for local development only.
+                    </comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

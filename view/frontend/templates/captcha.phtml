@@ -1,0 +1,35 @@
+<?php
+
+use Magento\Framework\Escaper;
+use Del001\SelfHostedCaptcha\Block\Captcha;
+
+/**
+ * @var Captcha $block
+ * @var Escaper $escaper
+ */
+
+$formId =
+    (string) $block->getFormId();
+?>
+
+<script
+    type="module"
+    src="<?= $escaper->escapeUrl(
+        $block->getViewFileUrl(
+            'Del001_SelfHostedCaptcha::js/altcha.js'
+        )
+    ) ?>"
+></script>
+
+<altcha-widget
+    id="del001-altcha-<?= $escaper->escapeHtmlAttr($formId) ?>"
+    challenge="<?= $escaper->escapeUrl(
+        $block->getChallengeUrl()
+    ) ?>"
+    name="<?= $escaper->escapeHtmlAttr(
+        $block->getInputName()
+    ) ?>"
+    auto="onsubmit"
+    display="standard"
+    workers="2"
+></altcha-widget>
