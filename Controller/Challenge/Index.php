@@ -9,7 +9,7 @@ use Magento\Framework\App\RequestInterface;
 use Magento\Framework\Controller\Result\Json;
 use Magento\Framework\Controller\Result\JsonFactory;
 use Psr\Log\LoggerInterface;
-use SelfHostedCaptcha\Model\ChallengeGenerator;
+use Del001\SelfHostedCaptcha\Model\ChallengeGenerator;
 
 class Index implements HttpGetActionInterface
 {
