@@ -7,42 +7,91 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
     <system>
-        <tab id="del001" translate="label" sortOrder="0">
-            <label>Del001</label>
-        </tab>
-
         <section id="self_hosted_captcha"
                  translate="label"
                  type="text"
                  sortOrder="20"
                  showInDefault="1"
-                 showInWebsite="0"
+                 showInWebsite="1"
                  showInStore="0">
-            <label>Self Hosted Captcha</label>
+            <label>ALTCHA</label>
             <tab>del001</tab>
             <resource>Del001_SelfHostedCaptcha::configuration</resource>
 
-            <group id="general"
-                   translate="label"
-                   type="text"
-                   sortOrder="10"
-                   showInDefault="1"
-                   showInWebsite="0"
-                   showInStore="0">
-                <label>General</label>
+            <group id="replacement" translate="label comment" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>CAPTCHA replacement</label>
+                <comment>Google reCAPTCHA automatically takes precedence wherever its Magento protection is active, regardless of this setting.</comment>
+                <field id="replace_native" translate="label comment" type="select" sortOrder="5"
+                       showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Replace the Magento image CAPTCHA with ALTCHA</label>
+                    <comment>Global setting. When enabled, ALTCHA replaces the image CAPTCHA on compatible forms protected by Magento.</comment>
+                    <config_path>self_hosted_captcha/general/replace_native</config_path>
+                    <source_model>Del001\SelfHostedCaptcha\Model\Config\Source\ReplaceNative</source_model>
+                    <frontend_model>Del001\SelfHostedCaptcha\Block\Adminhtml\Config\ProtectedField</frontend_model>
+                </field>
+            </group>
 
+            <group id="storefront" translate="label comment" type="text" sortOrder="20"
+                   showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Magento CAPTCHA — Storefront</label>
+                <comment>These are native Magento CAPTCHA settings. Changes here directly update the Magento CAPTCHA configuration.</comment>
+                <field id="enable" extends="customer/captcha/enable">
+                    <config_path>customer/captcha/enable</config_path>
+                    <frontend_model>Del001\SelfHostedCaptcha\Block\Adminhtml\Config\ProtectedField</frontend_model>
+                </field>
+                <field id="forms" extends="customer/captcha/forms">
+                    <config_path>customer/captcha/forms</config_path>
+                    <frontend_model>Del001\SelfHostedCaptcha\Block\Adminhtml\Config\ProtectedField</frontend_model>
+                </field>
+                <field id="mode" extends="customer/captcha/mode">
+                    <config_path>customer/captcha/mode</config_path>
+                    <frontend_model>Del001\SelfHostedCaptcha\Block\Adminhtml\Config\ProtectedField</frontend_model>
+                </field>
+                <field id="failed_attempts_login" extends="customer/captcha/failed_attempts_login">
+                    <config_path>customer/captcha/failed_attempts_login</config_path>
+                    <frontend_model>Del001\SelfHostedCaptcha\Block\Adminhtml\Config\ProtectedField</frontend_model>
+                </field>
+            </group>
+
+            <group id="admin" translate="label comment" type="text" sortOrder="30"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Magento CAPTCHA — Admin</label>
+                <comment>These are native Magento CAPTCHA settings. Changes here directly update the Magento CAPTCHA configuration.</comment>
+                <field id="enable" extends="admin/captcha/enable">
+                    <config_path>admin/captcha/enable</config_path>
+                    <frontend_model>Del001\SelfHostedCaptcha\Block\Adminhtml\Config\ProtectedField</frontend_model>
+                </field>
+                <field id="forms" extends="admin/captcha/forms">
+                    <config_path>admin/captcha/forms</config_path>
+                    <frontend_model>Del001\SelfHostedCaptcha\Block\Adminhtml\Config\ProtectedField</frontend_model>
+                </field>
+                <field id="mode" extends="admin/captcha/mode">
+                    <config_path>admin/captcha/mode</config_path>
+                    <frontend_model>Del001\SelfHostedCaptcha\Block\Adminhtml\Config\ProtectedField</frontend_model>
+                </field>
+                <field id="failed_attempts_login" extends="admin/captcha/failed_attempts_login">
+                    <config_path>admin/captcha/failed_attempts_login</config_path>
+                    <frontend_model>Del001\SelfHostedCaptcha\Block\Adminhtml\Config\ProtectedField</frontend_model>
+                </field>
+            </group>
+
+            <group id="general" translate="label" type="text" sortOrder="40"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Development</label>
                 <field id="bypass_insecure_context"
                        translate="label comment"
                        type="select"
                        sortOrder="10"
                        showInDefault="1"
                        showInWebsite="0"
-                       showInStore="0">
-                    <label>Bypass captcha on insecure context</label>
-                    <comment>
-                        Disable ALTCHA validation when the application is accessed without HTTPS. Intended for local development only.
-                    </comment>
-                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                       showInStore="0"
+                       canRestore="1">
+                    <label>Allow ALTCHA bypass on HTTP</label>
+                    <comment>Global setting, disabled by default. It applies only to ALTCHA on HTTP in Magento developer mode. Enable it only on a private development instance. HTTPS, other Magento modes and the other CAPTCHA providers keep their normal validation.</comment>
+                    <source_model>Del001\SelfHostedCaptcha\Model\Config\Source\HttpBypass</source_model>
+                    <backend_model>Del001\SelfHostedCaptcha\Model\Config\Backend\HttpBypass</backend_model>
+                    <frontend_model>Del001\SelfHostedCaptcha\Block\Adminhtml\Config\ProtectedField</frontend_model>
                 </field>
             </group>
         </section>

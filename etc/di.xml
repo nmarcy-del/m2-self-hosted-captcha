@@ -5,4 +5,11 @@
         for="Magento\Captcha\Model\DefaultModel"
         type="Del001\SelfHostedCaptcha\Model\AltchaModel"
     />
+    <type name="Magento\Framework\View\Asset\Minification">
+        <plugin name="del001_self_hosted_captcha_widget_minification"
+                type="Del001\SelfHostedCaptcha\Plugin\WidgetMinification"/>
+    </type>
+    <type name="Magento\Captcha\Block\Captcha\DefaultCaptcha">
+        <plugin name="del001_google_captcha_rendering" type="Del001\SelfHostedCaptcha\Plugin\GoogleCaptchaRendering"/>
+    </type>
 </config>

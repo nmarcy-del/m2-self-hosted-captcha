@@ -8,8 +8,11 @@
                     <resource id="Magento_Backend::stores_settings">
                         <resource id="Magento_Config::config">
                             <resource id="Del001_SelfHostedCaptcha::configuration"
-                                      title="Self Hosted Captcha Configuration"
+                                      title="Edit ALTCHA configuration"
                                       sortOrder="20"/>
+                            <resource id="Del001_SelfHostedCaptcha::view_configuration"
+                                      title="View ALTCHA configuration"
+                                      sortOrder="21"/>
                         </resource>
                     </resource>
                 </resource>

@@ -1,0 +1,9 @@
+/.gitattributes export-ignore
+/Test export-ignore
+/docs/dependencies.md export-ignore
+/docs/l04c2-reprise.md export-ignore
+/docs/native-compatibility.md export-ignore
+/docs/recaptcha-priority.md export-ignore
+/docs/security.md export-ignore
+/docs/widget-csp-qualification.md export-ignore
+/docs/widget-integration.md export-ignore

@@ -4,6 +4,7 @@
     <module name="Del001_SelfHostedCaptcha">
         <sequence>
             <module name="Magento_Captcha"/>
+            <module name="Del001_Core"/>
         </sequence>
     </module>
 </config>

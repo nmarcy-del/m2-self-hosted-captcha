@@ -6,16 +6,14 @@ namespace Del001\SelfHostedCaptcha\Block;
 
 use Magento\Captcha\Block\Captcha\DefaultCaptcha;
 use Magento\Captcha\Helper\Data as CaptchaData;
-use Magento\Framework\App\Config\ScopeConfigInterface;
-use Magento\Framework\App\Request\Http as HttpRequest;
+use Del001\SelfHostedCaptcha\Model\InsecureContextBypass;
+use Del001\SelfHostedCaptcha\Model\GoogleRecaptchaPriority;
+use Magento\Framework\UrlInterface;
 use Magento\Framework\View\Element\Template\Context;
 use Magento\Store\Model\StoreManagerInterface;
 
 class Captcha extends DefaultCaptcha
 {
-    private const XML_PATH_BYPASS_INSECURE_CONTEXT =
-        'self_hosted_captcha/general/bypass_insecure_context';
-
     protected $_template =
         'Del001_SelfHostedCaptcha::captcha.phtml';
 
@@ -23,8 +21,8 @@ class Captcha extends DefaultCaptcha
         Context $context,
         CaptchaData $captchaData,
         private readonly StoreManagerInterface $storeManager,
-        private readonly ScopeConfigInterface $scopeConfig,
-        private readonly HttpRequest $request,
+        private readonly InsecureContextBypass $insecureContextBypass,
+        private readonly GoogleRecaptchaPriority $recaptchaPriority,
         array $data = []
     ) {
         parent::__construct(
@@ -36,18 +34,13 @@ class Captcha extends DefaultCaptcha
 
     protected function _toHtml()
     {
-        if ($this->shouldBypassCaptcha()) {
+        if ($this->insecureContextBypass->isAllowed()
+            || $this->recaptchaPriority->hidesWidget((string) $this->getFormId())
+        ) {
             return '';
         }
 
         return parent::_toHtml();
-    }
-
-    private function shouldBypassCaptcha(): bool
-    {
-        return $this->scopeConfig->isSetFlag(
-                self::XML_PATH_BYPASS_INSECURE_CONTEXT
-            ) && !$this->request->isSecure();
     }
 
     public function getChallengeUrl(): string
@@ -67,38 +60,17 @@ class Captcha extends DefaultCaptcha
             );
         }
 
-        $url =
-            $store->getUrl(
-                'del001_captcha/challenge/index',
-                [
-                    '_nosid' => true,
-                    '_query' => [
-                        'form_id' =>
-                            (string) $this->getFormId()
-                    ]
-                ]
-            );
-
-        $parts =
-            parse_url(
-                $url
-            );
-
-        if ($parts === false) {
-            return $url;
+        // Store::getUrl uses the active area's URL builder, including the
+        // backend prefix and secret key in adminhtml. The challenge is frontend.
+        $basePath = parse_url($store->getBaseUrl(UrlInterface::URL_TYPE_LINK), PHP_URL_PATH);
+        if ($basePath === false) {
+            throw new \RuntimeException('Invalid storefront link URL for the CAPTCHA challenge route.');
         }
 
-        $relativeUrl =
-            $parts['path']
-            ?? '/';
-
-        if (!empty($parts['query'])) {
-            $relativeUrl .=
-                '?'
-                . $parts['query'];
-        }
-
-        return $relativeUrl;
+        // Magento's link base already includes the installation path, index.php
+        // when rewrites are disabled, and the store code when enabled.
+        return rtrim($basePath ?? '', '/') . '/del001_captcha/challenge/index/?'
+            . http_build_query(['form_id' => (string) $this->getFormId()], '', '&', PHP_QUERY_RFC3986);
     }
 
     public function getInputName(): string

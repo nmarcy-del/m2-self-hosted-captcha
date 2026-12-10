@@ -39,6 +39,16 @@ class SecretProvider
         );
     }
 
+    /** Keyed, short-lived client identity; distinct from challenge signatures. */
+    public function getIssuanceClientKey(string $network): string
+    {
+        return hash_hmac(
+            'sha256',
+            'del001-self-hosted-captcha|issuance-client|' . $network,
+            $this->getRootKey()
+        );
+    }
+
     private function getRootKey(): string
     {
         $key =
