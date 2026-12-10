@@ -12,24 +12,38 @@ $formId =
     (string) $block->getFormId();
 ?>
 
+<link
+    rel="stylesheet"
+    href="<?= $escaper->escapeUrl(
+        $block->getViewFileUrl(
+            'Del001_SelfHostedCaptcha::altcha/3.8.0/altcha.css'
+        )
+    ) ?>"
+>
+<link
+    rel="stylesheet"
+    href="<?= $escaper->escapeUrl($block->getViewFileUrl('Del001_SelfHostedCaptcha::css/widget.css')) ?>"
+>
 <script
     type="module"
     src="<?= $escaper->escapeUrl(
         $block->getViewFileUrl(
-            'Del001_SelfHostedCaptcha::js/altcha.js'
+            'Del001_SelfHostedCaptcha::altcha/3.8.0/init.js'
         )
     ) ?>"
 ></script>
 
-<altcha-widget
-    id="del001-altcha-<?= $escaper->escapeHtmlAttr($formId) ?>"
-    challenge="<?= $escaper->escapeUrl(
-        $block->getChallengeUrl()
-    ) ?>"
-    name="<?= $escaper->escapeHtmlAttr(
-        $block->getInputName()
-    ) ?>"
-    auto="onsubmit"
-    display="standard"
-    workers="2"
-></altcha-widget>
+<div class="field">
+    <altcha-widget
+        id="del001-altcha-<?= $escaper->escapeHtmlAttr($formId) ?>"
+        challenge="<?= $escaper->escapeUrl(
+            $block->getChallengeUrl()
+        ) ?>"
+        name="<?= $escaper->escapeHtmlAttr(
+            $block->getInputName()
+        ) ?>"
+        auto="onsubmit"
+        display="standard"
+        workers="2"
+    ></altcha-widget>
+</div>

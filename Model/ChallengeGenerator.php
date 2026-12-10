@@ -71,15 +71,14 @@ class ChallengeGenerator
             );
         }
 
-        $this->cache->save(
+        if ($this->cache->save(
             $formId,
-            $this->getCacheKey(
-                $challenge->signature
-            ),
+            $this->getCacheKey($challenge->signature),
             [],
-            self::CHALLENGE_TTL
-            + self::CACHE_GRACE
-        );
+            self::CHALLENGE_TTL + self::CACHE_GRACE
+        ) !== true) {
+            throw new \RuntimeException('Unable to store ALTCHA challenge.');
+        }
 
         return $challenge->toArray();
     }

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Captcha\Model\Checkout\ConfigProvider">
+        <plugin name="del001_captcha_checkout_rendering_context"
+                type="Del001\SelfHostedCaptcha\Plugin\CheckoutConfigContext"/>
+    </type>
+    <type name="Magento\Captcha\Controller\Refresh\Index">
+        <plugin name="del001_captcha_native_refresh_context"
+                type="Del001\SelfHostedCaptcha\Plugin\NativeRefreshContext"/>
+    </type>
+    <type name="Magento\Captcha\CustomerData\Captcha">
+        <plugin name="del001_captcha_customer_data_context"
+                type="Del001\SelfHostedCaptcha\Plugin\CustomerDataContext"/>
+    </type>
+</config>

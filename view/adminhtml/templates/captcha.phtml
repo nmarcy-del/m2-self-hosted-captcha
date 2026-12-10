@@ -12,11 +12,23 @@ $formId =
     (string) $block->getFormId();
 ?>
 
+<link
+    rel="stylesheet"
+    href="<?= $escaper->escapeUrl(
+        $block->getViewFileUrl(
+            'Del001_SelfHostedCaptcha::altcha/3.8.0/altcha.css'
+        )
+    ) ?>"
+>
+<link
+    rel="stylesheet"
+    href="<?= $escaper->escapeUrl($block->getViewFileUrl('Del001_SelfHostedCaptcha::css/widget.css')) ?>"
+>
 <script
     type="module"
     src="<?= $escaper->escapeUrl(
         $block->getViewFileUrl(
-            'Del001_SelfHostedCaptcha::js/altcha.js'
+            'Del001_SelfHostedCaptcha::altcha/3.8.0/init.js'
         )
     ) ?>"
 ></script>

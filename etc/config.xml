@@ -5,6 +5,7 @@
         <self_hosted_captcha>
             <general>
                 <bypass_insecure_context>0</bypass_insecure_context>
+                <replace_native>1</replace_native>
             </general>
         </self_hosted_captcha>
     </default>

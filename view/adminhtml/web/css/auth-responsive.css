@@ -1,0 +1,9 @@
+@media (max-width: 500px) {
+    .page-layout-admin-login {
+        min-width: 0;
+    }
+
+    .page-layout-admin-login .page-wrapper {
+        padding-inline: clamp(7px, calc(50vw - 153px), 40px);
+    }
+}

@@ -2,6 +2,30 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
 
+    <type name="Magento\Config\Model\Config\Structure\Element\Section">
+        <plugin name="del001_captcha_config_access" type="Del001\SelfHostedCaptcha\Plugin\Adminhtml\ConfigAccess"/>
+    </type>
+    <type name="Magento\Config\Model\Config\Structure\Element\Group">
+        <plugin name="del001_captcha_config_access" type="Del001\SelfHostedCaptcha\Plugin\Adminhtml\ConfigAccess"/>
+    </type>
+    <type name="Magento\Config\Controller\Adminhtml\System\Config\Save">
+        <plugin name="del001_captcha_config_access" type="Del001\SelfHostedCaptcha\Plugin\Adminhtml\ConfigAccess"/>
+    </type>
+    <type name="Magento\Config\Console\Command\ConfigSet\LockProcessor">
+        <plugin name="del001_captcha_config_access" type="Del001\SelfHostedCaptcha\Plugin\Adminhtml\ConfigAccess"/>
+    </type>
+    <type name="Magento\Config\Block\System\Config\Edit">
+        <plugin name="del001_captcha_config_access" type="Del001\SelfHostedCaptcha\Plugin\Adminhtml\ConfigAccess"/>
+    </type>
+    <type name="Magento\Config\Model\Config">
+        <plugin name="del001_captcha_config_access" type="Del001\SelfHostedCaptcha\Plugin\Adminhtml\ConfigAccess"/>
+    </type>
+    <type name="Del001\SelfHostedCaptcha\Model\Config\Backend\HttpBypass">
+        <arguments>
+            <argument name="resource" xsi:type="object">Magento\Config\Model\ResourceModel\Config\Data</argument>
+        </arguments>
+    </type>
+
     <!--
         Ensure the native wrapper uses the admin CAPTCHA configuration.
     -->
@@ -48,6 +72,8 @@
         Admin login validation.
     -->
     <type name="Magento\Captcha\Observer\CheckUserLoginBackendObserver">
+        <plugin name="del001_captcha_admin_login_context"
+                type="Del001\SelfHostedCaptcha\Plugin\AdminLoginContext"/>
         <arguments>
             <argument
                 name="helper"
