@@ -9,24 +9,20 @@ use Magento\Authorization\Model\UserContextInterface;
 use Magento\Captcha\Helper\Data as CaptchaData;
 use Magento\Captcha\Model\DefaultModel;
 use Magento\Captcha\Model\ResourceModel\LogFactory;
-use Magento\Framework\App\Request\Http as HttpRequest;
-use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Math\Random;
 use Magento\Framework\Session\SessionManagerInterface;
 
 class AltchaModel extends DefaultModel
 {
-    private const XML_PATH_BYPASS_INSECURE_CONTEXT =
-        'self_hosted_captcha/general/bypass_insecure_context';
-
     public function __construct(
         SessionManagerInterface $session,
         CaptchaData $captchaData,
         LogFactory $resLogFactory,
-                                $formId,
+        $formId,
         private readonly ChallengeValidator $challengeValidator,
-        private readonly ScopeConfigInterface $scopeConfig,
-        private readonly HttpRequest $request,
+        private readonly InsecureContextBypass $insecureContextBypass,
+        private readonly GoogleRecaptchaPriority $recaptchaPriority,
+        private readonly NativeCaptchaCompatibility $nativeCompatibility,
         ?Random $randomMath = null,
         ?UserContextInterface $userContext = null
     ) {
@@ -42,28 +38,48 @@ class AltchaModel extends DefaultModel
 
     public function generate()
     {
-        // The challenge is generated lazily by the widget endpoint.
+        if ($this->nativeCompatibility->usesNativeRendering((string) $this->formId)) {
+            return parent::generate();
+        }
+
+        // The ALTCHA challenge is generated lazily by the widget endpoint.
+    }
+
+    public function isRequired($login = null)
+    {
+        $required = parent::isRequired($login);
+        if ($required && $this->recaptchaPriority->replacesRequirement((string) $this->formId)) {
+            return false;
+        }
+        return $required;
     }
 
     public function isCorrect($word)
     {
-        if (
-            $this->scopeConfig->isSetFlag(
-                self::XML_PATH_BYPASS_INSECURE_CONTEXT
-            )
-            && !$this->request->isSecure()
-        ) {
+        if ($this->nativeCompatibility->usesNativeValidation((string) $this->formId)) {
+            return is_string($word) && parent::isCorrect($word);
+        }
+
+        if ($this->insecureContextBypass->isAllowed()) {
             return true;
         }
 
+        if (!is_string($word)) {
+            return false;
+        }
+
         return $this->challengeValidator->validate(
-            (string) $word,
+            $word,
             (string) $this->formId
         );
     }
 
     public function getBlockName()
     {
+        if ($this->nativeCompatibility->usesNativeRendering((string) $this->formId)) {
+            return parent::getBlockName();
+        }
+
         return CaptchaBlock::class;
     }
 }

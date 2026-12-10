@@ -109,6 +109,12 @@ class ChallengeValidator
                 self::LOCK_PREFIX
                 . $token;
 
+            // Do not allocate locks for arbitrary, unissued signatures. This
+            // is only a precheck; repeat it inside the critical section.
+            if (!$this->isIssuedForForm($cacheKey, $formId)) {
+                return false;
+            }
+
             if (
                 !$this->lockManager->lock(
                     $lockName,
@@ -119,17 +125,16 @@ class ChallengeValidator
             }
 
             try {
-                return $this->validateLocked(
+                $accepted = $this->validateLocked(
                     $payloadData,
-                    $signature,
                     $formId,
                     $cacheKey
                 );
             } finally {
-                $this->lockManager->unlock(
-                    $lockName
-                );
+                $unlocked = $this->lockManager->unlock($lockName);
             }
+
+            return $accepted && $unlocked;
         } catch (\Throwable) {
             return false;
         }
@@ -137,22 +142,10 @@ class ChallengeValidator
 
     private function validateLocked(
         array $payloadData,
-        string $signature,
         string $formId,
         string $cacheKey
     ): bool {
-        $issuedFormId =
-            $this->cache->load(
-                $cacheKey
-            );
-
-        if (
-            !is_string($issuedFormId)
-            || !hash_equals(
-                $issuedFormId,
-                $formId
-            )
-        ) {
+        if (!$this->isIssuedForForm($cacheKey, $formId)) {
             return false;
         }
 
@@ -185,10 +178,14 @@ class ChallengeValidator
             return false;
         }
 
-        $this->cache->remove(
-            $cacheKey
-        );
-
-        return true;
+        // A valid solution is not accepted until its challenge is consumed.
+        return $this->cache->remove($cacheKey) === true;
     }
+
+    private function isIssuedForForm(string $cacheKey, string $formId): bool
+    {
+        $issuedFormId = $this->cache->load($cacheKey);
+        return is_string($issuedFormId) && hash_equals($issuedFormId, $formId);
+    }
+
 }

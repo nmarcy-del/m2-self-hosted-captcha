@@ -1,0 +1,33 @@
+altcha-widget[id^="del001-altcha-"] .altcha[data-display="standard"] .altcha-main {
+    align-items: center;
+    box-sizing: border-box;
+    flex-direction: row;
+    gap: 8px;
+    min-block-size: 64px;
+    padding: 12px;
+}
+
+altcha-widget[id^="del001-altcha-"] .altcha-main > :first-child {
+    align-items: center;
+    flex: 1;
+    gap: 8px;
+    min-inline-size: 0;
+    width: auto;
+}
+
+altcha-widget[id^="del001-altcha-"] .altcha-checkbox-wrap {
+    min-inline-size: 0;
+}
+
+altcha-widget[id^="del001-altcha-"] .altcha-checkbox-wrap > :first-child {
+    flex-shrink: 0;
+}
+
+altcha-widget[id^="del001-altcha-"] .altcha-checkbox-wrap > label {
+    margin: 0;
+}
+
+altcha-widget[id^="del001-altcha-"] .altcha-footer {
+    flex: 0 0 auto;
+    width: auto;
+}
